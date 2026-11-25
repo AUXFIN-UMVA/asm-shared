@@ -1,14 +1,21 @@
 # asm-shared
 
-Shared UI components and framework-agnostic logic used by `asm-officer` and `asm-portal`.
+Shared UI components, map, and production modules used by `asm-dashboard`, `asm-officer` and `asm-portal`.
 
-## How it is wired
+## How it is used
 
-- Source lives in `asm-shared/src/`. It has no `package.json` and no dependencies of its own.
-- Each app imports it as `@asm-shared`. This is set up in three places per app:
-  - `vite.config.ts`: `resolve.alias` for `@asm-shared`, and `resolve.dedupe` for `react`, `react-dom`, and `react-router-dom`. Dedupe makes shared files use the app's single React instance.
-  - `tsconfig.json`: `paths` for `@asm-shared` and `react` / `react-router-dom` (pointing at the app's `node_modules`).
-  - `tailwind.config.ts`: `content` includes `../asm-shared/src/**/*.{ts,tsx}` so Tailwind generates classes used by shared components.
+- This repo is a git submodule in each app, checked out at `shared/`. Apps never edit it in place.
+- Source lives in `src/`. It has no `package.json` and no dependencies of its own.
+- Each app imports it as `@asm-shared` (plus `@asm-shared/map` and `@asm-shared/production`). Each app's setup:
+  - `vite.config.ts`: `resolve.alias` for `@asm-shared` pointing at `./shared/src`, and `resolve.dedupe` for `react`, `react-dom`, `react-router-dom`, and any of `leaflet`, `react-leaflet`, `lucide-react` the app needs. Dedupe makes shared files use the app's single copy of each library.
+  - `tsconfig.json`: `paths` for `@asm-shared` pointing at `./shared/src`, and for `react`, `react-router-dom`, and the other libraries, pointing at the app's `node_modules`.
+  - `tailwind.config.ts`: `content` includes `./shared/src/**/*.{ts,tsx}` so Tailwind generates classes used by shared components.
+
+### Making changes
+
+1. Edit and test in this repo. Commit and push to `main`.
+2. In each app that needs the change: `git submodule update --remote shared`, then commit the updated `shared` pointer.
+3. Run the app's tests and build. Shared changes affect all three apps, so update all three.
 
 ## Contents
 
