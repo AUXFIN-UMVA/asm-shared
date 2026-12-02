@@ -8,6 +8,8 @@ export { Card } from './components/Card';
 export type { CardProps } from './components/Card';
 export { createButton } from './components/Button';
 export type { ButtonProps, ButtonConfig } from './components/Button';
+export { Button } from './components/ASMButton';
+export type { ASMButtonVariant, ASMButtonSize } from './components/ASMButton';
 export { SpinnerIcon } from './components/SpinnerIcon';
 export { Modal } from './components/Modal';
 export type { ModalProps } from './components/Modal';

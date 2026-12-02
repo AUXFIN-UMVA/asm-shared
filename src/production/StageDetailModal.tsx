@@ -7,6 +7,8 @@ import type { ProductionStage } from './types';
 import { DetailModal } from './ProductionBadges';
 import { MONTHS } from './productionUtils';
 
+
+
 const STAGE_TONE: Record<string, string> = {
   mining: 'bg-[#00A08A]',
   concentration: 'bg-[#8B7FF0]',
@@ -76,15 +78,7 @@ export function StageDetailModal({
               <div className="p-4 flex flex-col items-start gap-1.5 border-l border-asm-line">
                 <span className="text-base">{st.quantity ?? '—'} {st.unit ?? ''}</span>
                 <span className="inline-flex px-1.5 py-px rounded text-[10px] font-semibold text-white bg-[#00A08A]">Reported</span>
-                {onValidateQuantity && (
-                  <button
-                    type="button"
-                    onClick={() => onValidateQuantity(idx, st)}
-                    className="mt-1 text-xs font-semibold text-[#00A08A] underline underline-offset-2 hover:text-[#007F6F] focus:outline-none focus:ring-2 focus:ring-[#00A08A] rounded"
-                  >
-                    Validate quantity
-                  </button>
-                )}
+               
               </div>
               <ul className="flex flex-col border-l border-asm-line">
                 {st.minerals.map((mc, i) => (
@@ -94,6 +88,17 @@ export function StageDetailModal({
                 ))}
               </ul>
             </div>
+             {onValidateQuantity && (
+              // <Button
+              //   type="button"
+              //   onClick={() => onValidateQuantity(idx, st)}
+              //   variant="secondary"
+              //   size="medium"
+              //   className="w-full"
+              // >
+              //   Validate Quantity
+              // </Button>
+            )}
           </div>
         ))}
       </div>
