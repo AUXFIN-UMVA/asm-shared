@@ -10,10 +10,11 @@ import { MONTHS } from './productionUtils';
 const INITIAL_RECORDS = 4;
 const RECORDS_PER_PAGE = 4;
 
-export function MineralPanel({ mineral, year, onView }: {
+export function MineralPanel({ mineral, year, onView, onReport }: {
   mineral: MineralProduction;
   year: number;
   onView: (month: ProductionMonth) => void;
+  onReport?: (month: ProductionMonth) => void;
 }) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_RECORDS);
 
@@ -66,8 +67,8 @@ export function MineralPanel({ mineral, year, onView }: {
                   </button>
                 )}
                 {m.status === 'due' && (
-                  <button type="button" disabled
-                    className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-asm-green text-[#018A38] font-medium opacity-50 cursor-not-allowed">
+                  <button type="button" onClick={() => onReport?.(m)} disabled={!onReport}
+                    className={`h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-asm-green text-[#018A38] font-medium ${onReport ? 'hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green' : 'opacity-50 cursor-not-allowed'}`}>
                     Report <ExternalLink size={14} aria-hidden="true" />
                   </button>
                 )}
