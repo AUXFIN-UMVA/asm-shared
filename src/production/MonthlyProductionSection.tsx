@@ -5,13 +5,12 @@ import { useState, useEffect } from 'react';
 import type { MineralProduction, ProductionMonth } from './types';
 import { MineralPanel } from './MineralPanel';
 import { MonthPanel } from './MonthPanel';
-import { ViewSwitch } from './ViewSwitch';
 import type { MonthLine, ProductionView } from './productionUtils';
 
 const INITIAL_RECORDS = 4;
 const RECORDS_PER_PAGE = 4;
 
-export function MonthlyProductionSection({ year, view, onViewChange, minerals, monthLines, onViewMineralMonth, onViewMonth }: {
+export function MonthlyProductionSection({ year, view, minerals, monthLines, onViewMineralMonth, onViewMonth }: {
   year: number;
   view: ProductionView;
   onViewChange: (v: ProductionView) => void;
@@ -52,7 +51,7 @@ export function MonthlyProductionSection({ year, view, onViewChange, minerals, m
     <section className="bg-white rounded-2xl border border-asm-line shadow-sm p-5 flex flex-col gap-4">
       <div className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">Monthly Production ({year})</h2>
-        <ViewSwitch view={view} onChange={onViewChange} />
+        {/* <ViewSwitch view={view} onChange={onViewChange} /> */}
       </div>
       {minerals.length ? (
         <>
