@@ -14,6 +14,8 @@ export interface MapMine {
   mineralType: string;
   /** Drives pin colour and counts in licence mode. */
   licensed: boolean;
+  /** Ministry licence category, when known. */
+  licenceCategory?: LicenceCategory;
   /** Display text for the mineral, shown in the popup and the accessible label. */
   mineralText: string;
   /** Optional status text added to the accessible label. */
@@ -33,3 +35,5 @@ export interface MapPalette {
 }
 
 export type LegendMode = 'mineral' | 'license';
+
+export type LicenceCategory = 'small_scale' | 'artisanal' | 'exploration';
