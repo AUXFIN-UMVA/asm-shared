@@ -1,16 +1,42 @@
 /**
  * "By Mineral" card: month-by-month status table for one mineral.
  */
+import { useState } from 'react';
 import { ExternalLink, Info } from 'lucide-react';
 import type { MineralProduction, ProductionMonth } from './types';
 import { MonthPill } from './ProductionBadges';
 import { MONTHS } from './productionUtils';
+
+const INITIAL_RECORDS = 4;
+const RECORDS_PER_PAGE = 4;
 
 export function MineralPanel({ mineral, year, onView }: {
   mineral: MineralProduction;
   year: number;
   onView: (month: ProductionMonth) => void;
 }) {
+  const [visibleCount, setVisibleCount] = useState(INITIAL_RECORDS);
+
+  // Get filtered and sorted months
+  const allMonths = [...mineral.monthly]
+    .filter((m) => m.status !== 'upcoming')
+    .sort((a, b) => b.month - a.month);
+
+  const totalRecords = allMonths.length;
+  const visibleMonths = allMonths.slice(0, visibleCount);
+
+  // Calculate button visibility
+  const canShowMore = visibleCount < totalRecords;
+  const canShowLess = visibleCount > INITIAL_RECORDS;
+
+  const handleShowMore = () => {
+    setVisibleCount((prev) => Math.min(prev + RECORDS_PER_PAGE, totalRecords));
+  };
+
+  const handleShowLess = () => {
+    setVisibleCount((prev) => Math.max(prev - RECORDS_PER_PAGE, INITIAL_RECORDS));
+  };
+
   return (
     <div className="rounded-xl border border-asm-line overflow-hidden flex flex-col">
       <div className="bg-[#00A08A] text-white px-5 py-3 text-lg font-semibold">{mineral.name}</div>
@@ -28,31 +54,53 @@ export function MineralPanel({ mineral, year, onView }: {
           </tr>
         </thead>
         <tbody>
-          {[...mineral.monthly]
-            .filter((m) => m.status !== 'upcoming')
-            .sort((a, b) => b.month - a.month)
-            .map((m) => (
-              <tr key={m.month} className="border-t border-asm-line align-top">
-                <td className="px-4 py-3 font-medium">{MONTHS[m.month - 1]} {year}</td>
-                <td className="px-4 py-3"><MonthPill status={m.status} /></td>
-                <td className="px-4 py-3 text-right">
-                  {m.status === 'submitted' && (
-                    <button type="button" onClick={() => onView(m)}
-                      className="h-9 px-4 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green">
-                      View
-                    </button>
-                  )}
-                  {m.status === 'due' && (
-                    <button type="button" disabled
-                      className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-asm-green text-[#018A38] font-medium opacity-50 cursor-not-allowed">
-                      Report <ExternalLink size={14} aria-hidden="true" />
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
+          {visibleMonths.map((m) => (
+            <tr key={m.month} className="border-t border-asm-line align-top">
+              <td className="px-4 py-3 font-medium">{MONTHS[m.month - 1]} {year}</td>
+              <td className="px-4 py-3"><MonthPill status={m.status} /></td>
+              <td className="px-4 py-3 text-right">
+                {m.status === 'submitted' && (
+                  <button type="button" onClick={() => onView(m)}
+                    className="h-9 px-4 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green">
+                    View
+                  </button>
+                )}
+                {m.status === 'due' && (
+                  <button type="button" disabled
+                    className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-asm-green text-[#018A38] font-medium opacity-50 cursor-not-allowed">
+                    Report <ExternalLink size={14} aria-hidden="true" />
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
+
+      {/* Pagination controls */}
+      {(canShowMore || canShowLess) && (
+        <div className="flex justify-center gap-3 py-3 border-t border-asm-line">
+          {canShowLess && (
+            <button
+              type="button"
+              onClick={handleShowLess}
+              className="h-9 px-6 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
+            >
+              Show Less
+            </button>
+          )}
+          {canShowMore && (
+            <button
+              type="button"
+              onClick={handleShowMore}
+              className="h-9 px-6 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
+            >
+              Show More
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="mt-auto m-4 rounded-lg bg-asm-tint px-4 py-3 flex gap-2 text-sm text-[#147A3A]">
         <Info size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
         <span>Monthly returns are submitted to MOSES. Missing months are marked Due.</span>

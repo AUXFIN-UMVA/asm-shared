@@ -19,3 +19,4 @@ export { MonthlyProductionSection } from './MonthlyProductionSection';
 export { AnnualProductionSection } from './AnnualProductionSection';
 export { AnnualDetailModal } from './AnnualDetailModal';
 export { StageDetailModal } from './StageDetailModal';
+export type { StageDetailModalProps } from './StageDetailModal';
