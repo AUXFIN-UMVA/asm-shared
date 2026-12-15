@@ -10,13 +10,14 @@ import type { MonthLine, ProductionView } from './productionUtils';
 const INITIAL_RECORDS = 4;
 const RECORDS_PER_PAGE = 4;
 
-export function MonthlyProductionSection({ year, view, minerals, monthLines, onViewMineralMonth, onViewMonth }: {
+export function MonthlyProductionSection({ year, view, minerals, monthLines, onViewMineralMonth, onReportMineralMonth, onViewMonth }: {
   year: number;
   view: ProductionView;
   onViewChange: (v: ProductionView) => void;
   minerals: MineralProduction[];
   monthLines: MonthLine[];
   onViewMineralMonth: (mineral: MineralProduction, month: ProductionMonth) => void;
+  onReportMineralMonth?: (mineral: MineralProduction, month: ProductionMonth) => void;
   onViewMonth: (line: MonthLine) => void;
 }) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_RECORDS);
@@ -59,7 +60,8 @@ export function MonthlyProductionSection({ year, view, minerals, monthLines, onV
             {view === 'mineral'
               ? (visibleData as MineralProduction[]).map((m) => (
                 <MineralPanel key={m.name} mineral={m} year={year}
-                  onView={(month) => onViewMineralMonth(m, month)} />
+                  onView={(month) => onViewMineralMonth(m, month)}
+                  onReport={onReportMineralMonth ? (month) => onReportMineralMonth(m, month) : undefined} />
               ))
               : (visibleData as MonthLine[]).map((p) => (
                 <MonthPanel key={p.key} month={p.month} year={year} status={p.status} label={p.label}
