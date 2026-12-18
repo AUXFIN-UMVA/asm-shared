@@ -1,9 +1,9 @@
 /**
  * "By Month" row: one submitted report (or a Due month) with its action.
  */
-import { ExternalLink } from 'lucide-react';
 import { MonthPill } from './ProductionBadges';
 import { MONTHS } from './productionUtils';
+import { useTranslation } from 'react-i18next';
 
 export function MonthPanel({ month, year, status, label, onView }: {
   month: number;
@@ -12,6 +12,7 @@ export function MonthPanel({ month, year, status, label, onView }: {
   label?: string;
   onView: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="rounded-xl border border-asm-line bg-white flex items-center gap-4 px-5 py-4">
       <div className="flex-1 min-w-0 flex flex-col">
@@ -27,7 +28,7 @@ export function MonthPanel({ month, year, status, label, onView }: {
       ) : (
         <button type="button" disabled
           className="shrink-0 h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-asm-green text-[#018A38] font-medium opacity-50 cursor-not-allowed">
-          Report <ExternalLink size={14} aria-hidden="true" />
+          {t("notify", "Notify")}
         </button>
       )}
     </div>

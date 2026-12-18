@@ -3,15 +3,21 @@
  */
 import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export function MonthPill({ status }: { status: 'submitted' | 'due' | 'upcoming' }) {
+  const { t } = useTranslation();
   const cls = status === 'submitted'
-    ? 'bg-asm-tint text-[#147A3A]'
+    ? 'bg-[#E4F6EB] text-[#1B8F45]'
     : status === 'due'
-      ? 'bg-[#FCE3E3] text-[#B42323]'
+      ? 'bg-[#FDE7E7] text-[#C62828]'
       : 'bg-[#EEF2EC] text-asm-muted';
-  const label = status === 'submitted' ? 'Submitted' : status === 'due' ? 'Due' : 'Upcoming';
-  return <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${cls}`}>{label}</span>;
+  const label = status === 'submitted'
+    ? t('submitted', 'Submitted')
+    : status === 'due'
+      ? t('due', 'Due')
+      : t('upcoming', 'Upcoming');
+  return <span className={`inline-flex items-center px-3.5 py-1 rounded-full text-base font-medium ${cls}`}>{label}</span>;
 }
 
 export function AnnualStatusBadge({ calculated, className = '' }: { calculated: boolean; className?: string }) {
