@@ -2,10 +2,11 @@
  * "By Mineral" card: month-by-month status table for one mineral.
  */
 import { useState } from 'react';
-import { ExternalLink, Info } from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2 } from 'lucide-react';
 import type { MineralProduction, ProductionMonth } from './types';
 import { MonthPill } from './ProductionBadges';
 import { MONTHS } from './productionUtils';
+import { useTranslation } from 'react-i18next';
 
 const INITIAL_RECORDS = 4;
 const RECORDS_PER_PAGE = 4;
@@ -17,6 +18,7 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
   onReport?: (month: ProductionMonth) => void;
 }) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_RECORDS);
+  const { t } = useTranslation();
 
   // Get filtered and sorted months
   const allMonths = [...mineral.monthly]
@@ -49,27 +51,34 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
         </colgroup>
         <thead>
           <tr className="bg-[#E8EFEA] text-left text-xs font-semibold tracking-wider uppercase text-[#5F6B5F]">
-            <th className="px-4 py-2.5 font-semibold">Month</th>
-            <th className="px-4 py-2.5 font-semibold">Status</th>
-            <th className="px-4 py-2.5 font-semibold text-right">Action</th>
+            <th className="px-4 py-2.5 font-semibold">{t("month", "Month")}</th>
+            <th className="px-4 py-2.5 font-semibold">{t("status", "Status")}</th>
+            <th className="px-4 py-2.5 font-semibold text-right">{t("action", "Action")}</th>
           </tr>
         </thead>
         <tbody>
           {visibleMonths.map((m) => (
             <tr key={m.month} className="border-t border-asm-line align-top">
-              <td className="px-4 py-3 font-medium">{MONTHS[m.month - 1]} {year}</td>
-              <td className="px-4 py-3"><MonthPill status={m.status} /></td>
+              <td className={`px-4 py-3 ${m.status === 'due' ? 'font-semibold text-[#1F2A1F]' : 'text-[#5F6B5F]'}`}>{MONTHS[m.month - 1]} {year}</td>
+              <td className="px-4 py-3">
+                <span className="inline-flex items-center gap-2">
+                  <MonthPill status={m.status} />
+                  {m.verification === 'consistent' && <CheckCircle2 size={16} className="text-[#16A34A]" aria-label={t('production_consistent', 'Production consistent')} />}
+                  {m.verification === 'higher' && <ArrowUp size={16} className="text-[#B42323]" aria-label={t('production_higher', 'Production higher')} />}
+                  {m.verification === 'lower' && <ArrowDown size={16} className="text-[#B42323]" aria-label={t('production_lower', 'Production lower')} />}
+                </span>
+              </td>
               <td className="px-4 py-3 text-right">
                 {m.status === 'submitted' && (
                   <button type="button" onClick={() => onView(m)}
                     className="h-9 px-4 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green">
-                    View
+                    {t("view", "View")}
                   </button>
                 )}
                 {m.status === 'due' && (
                   <button type="button" onClick={() => onReport?.(m)} disabled={!onReport}
                     className={`h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-asm-green text-[#018A38] font-medium ${onReport ? 'hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green' : 'opacity-50 cursor-not-allowed'}`}>
-                    Report <ExternalLink size={14} aria-hidden="true" />
+                    {t("notify", "Notify")}
                   </button>
                 )}
               </td>
@@ -87,7 +96,7 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
               onClick={handleShowLess}
               className="h-9 px-6 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
             >
-              Show Less
+              {t("show_less", "Show Less")}
             </button>
           )}
           {canShowMore && (
@@ -96,15 +105,21 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
               onClick={handleShowMore}
               className="h-9 px-6 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
             >
-              Show More
+              {t("show_more_production_records", "Show More")}
             </button>
           )}
         </div>
       )}
 
-      <div className="mt-auto m-4 rounded-lg bg-asm-tint px-4 py-3 flex gap-2 text-sm text-[#147A3A]">
-        <Info size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
-        <span>Monthly returns are submitted to MOSES. Missing months are marked Due.</span>
+      <div className="mt-auto border-t border-asm-line px-5 py-4 space-y-3 text-base text-[#1F2A1F]">
+        <span className="inline-flex rounded-full bg-[#00A08A] px-4 py-1 text-sm font-semibold text-white">
+          {t("production_verification", "Production Verification")}
+        </span>
+        <ul className="space-y-2">
+          <li className="flex items-center gap-3"><ArrowUp size={18} className="text-[#B42323]" aria-hidden="true" />{t("production_higher_legend", "Production Higher")}</li>
+          <li className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#16A34A]" aria-hidden="true" />{t("production_consistent_legend", "Production Consistent")}</li>
+          <li className="flex items-center gap-3"><ArrowDown size={18} className="text-[#B42323]" aria-hidden="true" />{t("production_lower_legend", "Production Lower")}</li>
+        </ul>
       </div>
     </div>
   );

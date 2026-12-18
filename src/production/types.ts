@@ -9,6 +9,8 @@ export interface ProductionStage { stage: string; quantity: number | null; unit:
 export interface ProductionMonth {
   month: number;
   status: 'submitted' | 'due' | 'upcoming';
+  /** Production verification against the inspection, when available. */
+  verification?: 'higher' | 'consistent' | 'lower' | null;
   report_id: string | null;
   items: ProductionItem[];
   stages: ProductionStage[];
