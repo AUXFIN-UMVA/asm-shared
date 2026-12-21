@@ -9,3 +9,5 @@ export { MapPlaceholder } from './MapPlaceholder';
 export type { MapPlaceholderProps } from './MapPlaceholder';
 export { useFocusTrap } from './useFocusTrap';
 export type { MapMine, MapPalette, LegendMode } from './types';
+export { MineSitesMapCard } from './MineSitesMapCard';
+export type { MineSitesMapCardProps, MineSitesMapFilter, MineSitesMapLabels, MineSitesMapOption } from './MineSitesMapCard';

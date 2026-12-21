@@ -1,3 +1,4 @@
+export { Widget } from './components/Widget';
 export { SplashScreen } from './components/SplashScreen';
 export type { SplashScreenProps } from './components/SplashScreen';
 export { SyncIndicator } from './components/SyncIndicator';

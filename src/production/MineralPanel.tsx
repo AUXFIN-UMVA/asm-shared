@@ -8,7 +8,8 @@ import { MonthPill } from './ProductionBadges';
 import { MONTHS } from './productionUtils';
 import { useTranslation } from 'react-i18next';
 
-const INITIAL_RECORDS = 4;
+// A year has at most 12 months, so all of them show at once
+const INITIAL_RECORDS = 12;
 const RECORDS_PER_PAGE = 4;
 
 export function MineralPanel({ mineral, year, onView, onReport }: {
@@ -45,9 +46,9 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
       <div className="bg-[#00A08A] text-white px-5 py-3 text-lg font-semibold">{mineral.name}</div>
       <table className="w-full table-fixed border-collapse text-sm">
         <colgroup>
-          <col className="w-[45%]" />
-          <col className="w-[25%]" />
-          <col className="w-[30%]" />
+          <col className="w-[32%]" />
+          <col className="w-[36%]" />
+          <col className="w-[32%]" />
         </colgroup>
         <thead>
           <tr className="bg-[#E8EFEA] text-left text-xs font-semibold tracking-wider uppercase text-[#5F6B5F]">
@@ -61,11 +62,11 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
             <tr key={m.month} className="border-t border-asm-line align-top">
               <td className={`px-4 py-3 ${m.status === 'due' ? 'font-semibold text-[#1F2A1F]' : 'text-[#5F6B5F]'}`}>{MONTHS[m.month - 1]} {year}</td>
               <td className="px-4 py-3">
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex flex-wrap items-center gap-1.5 max-w-full">
                   <MonthPill status={m.status} />
-                  {m.verification === 'consistent' && <CheckCircle2 size={16} className="text-[#16A34A]" aria-label={t('production_consistent', 'Production consistent')} />}
-                  {m.verification === 'higher' && <ArrowUp size={16} className="text-[#B42323]" aria-label={t('production_higher', 'Production higher')} />}
-                  {m.verification === 'lower' && <ArrowDown size={16} className="text-[#B42323]" aria-label={t('production_lower', 'Production lower')} />}
+                  {m.verification === 'consistent' && <CheckCircle2 size={16} className="shrink-0 text-[#16A34A]" aria-label={t('production_consistent', 'Production consistent')} />}
+                  {m.verification === 'higher' && <ArrowUp size={16} className="shrink-0 text-[#B65151]" aria-label={t('production_higher', 'Production higher')} />}
+                  {m.verification === 'lower' && <ArrowDown size={16} className="shrink-0 text-[#B65151]" aria-label={t('production_lower', 'Production lower')} />}
                 </span>
               </td>
               <td className="px-4 py-3 text-right">
@@ -116,9 +117,9 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
           {t("production_verification", "Production Verification")}
         </span>
         <ul className="space-y-2">
-          <li className="flex items-center gap-3"><ArrowUp size={18} className="text-[#B42323]" aria-hidden="true" />{t("production_higher_legend", "Production Higher")}</li>
+          <li className="flex items-center gap-3"><ArrowUp size={18} className="text-[#B65151]" aria-hidden="true" />{t("production_higher_legend", "Production Higher")}</li>
           <li className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#16A34A]" aria-hidden="true" />{t("production_consistent_legend", "Production Consistent")}</li>
-          <li className="flex items-center gap-3"><ArrowDown size={18} className="text-[#B42323]" aria-hidden="true" />{t("production_lower_legend", "Production Lower")}</li>
+          <li className="flex items-center gap-3"><ArrowDown size={18} className="text-[#B65151]" aria-hidden="true" />{t("production_lower_legend", "Production Lower")}</li>
         </ul>
       </div>
     </div>

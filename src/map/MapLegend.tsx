@@ -144,7 +144,7 @@ export function MapLegend({
                     border: '1px solid #e5e7eb',
                     borderRadius: '4px',
                     backgroundColor: legendMode === 'license' ? '#fef2f2' : '#ffffff',
-                    color: legendMode === 'license' ? '#dc2626' : '#6b7280',
+                    color: legendMode === 'license' ? '#B65151' : '#6b7280',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                   }}

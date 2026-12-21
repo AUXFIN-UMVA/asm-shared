@@ -34,7 +34,7 @@ export function AnnualProductionSection({ year, view, minerals }: {
                 <span className="font-semibold">{m.annual.status === 'calculated' ? `${m.annual.total} ${m.annual.unit ?? ''}`.trim() : '—'}</span>
               </div>
               {m.annual.status === 'pending' && (
-                <div className="mx-4 mb-4 rounded-lg bg-[#FCE3E3] px-4 py-3 flex gap-2 text-sm text-[#B42323]">
+                <div className="mx-4 mb-4 rounded-lg bg-[#FCE3E3] px-4 py-3 flex gap-2 text-sm text-[#B65151]">
                   <AlertTriangle size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
                   <span>No calculation yet. Please submit production reports from all months in order to see the annual production.</span>
                 </div>
