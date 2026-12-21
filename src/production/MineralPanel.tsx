@@ -2,7 +2,7 @@
  * "By Mineral" card: month-by-month status table for one mineral.
  */
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, CheckCircle2 } from 'lucide-react';
+import { ArrowBigDown, ArrowBigUp, ArrowDown, ArrowUp, CheckCircle2 } from 'lucide-react';
 import type { MineralProduction, ProductionMonth } from './types';
 import { MonthPill } from './ProductionBadges';
 import { MONTHS } from './productionUtils';
@@ -64,7 +64,7 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
               <td className="px-4 py-3">
                 <span className="inline-flex flex-wrap items-center gap-1.5 max-w-full">
                   <MonthPill status={m.status} />
-                  {m.verification === 'consistent' && <CheckCircle2 size={16} className="shrink-0 text-[#16A34A]" aria-label={t('production_consistent', 'Production consistent')} />}
+                  {m.verification === 'consistent' && <CheckCircle2 size={19} fill="currentColor" stroke="#fff" strokeWidth={2} className="shrink-0 text-[#16A34A]" aria-label={t('production_consistent', 'Production consistent')} />}
                   {m.verification === 'higher' && <ArrowUp size={16} className="shrink-0 text-[#B42323]" aria-label={t('production_higher', 'Production higher')} />}
                   {m.verification === 'lower' && <ArrowDown size={16} className="shrink-0 text-[#B42323]" aria-label={t('production_lower', 'Production lower')} />}
                 </span>
@@ -112,15 +112,17 @@ export function MineralPanel({ mineral, year, onView, onReport }: {
         </div>
       )}
 
-      <div className="mt-auto border-t border-asm-line px-5 py-4 space-y-3 text-base text-[#1F2A1F]">
-        <span className="inline-flex rounded-full bg-[#00A08A] px-4 py-1 text-sm font-semibold text-white">
-          {t("production_verification", "Production Verification")}
-        </span>
-        <ul className="space-y-2">
-          <li className="flex items-center gap-3"><ArrowUp size={18} className="text-[#B42323]" aria-hidden="true" />{t("production_higher_legend", "Production Higher")}</li>
-          <li className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#16A34A]" aria-hidden="true" />{t("production_consistent_legend", "Production Consistent")}</li>
-          <li className="flex items-center gap-3"><ArrowDown size={18} className="text-[#B42323]" aria-hidden="true" />{t("production_lower_legend", "Production Lower")}</li>
-        </ul>
+      <div className="mt-auto border-t border-asm-line px-5 py-4 text-sm text-[#1F2A1F]">
+        <div className="inline-block w-fit overflow-hidden rounded-md border border-asm-line">
+          <div className="bg-[#00A08A] px-3 py-1.5 font-semibold text-white">
+            {t("production_verification", "Production Verification")}
+          </div>
+          <ul className="space-y-1.5 px-3 py-2">
+            <li className="flex items-center gap-2"><ArrowBigUp size={14} fill="currentColor" className="text-[#B42323]" aria-hidden="true" />{t("production_higher_legend", "Production Higher")}</li>
+            <li className="flex items-center gap-2"><CheckCircle2 size={16} fill="currentColor" stroke="#fff" strokeWidth={2} className="text-[#16A34A]" aria-hidden="true" />{t("production_consistent_legend", "Production Consistent")}</li>
+            <li className="flex items-center gap-2"><ArrowBigDown size={14} fill="currentColor" className="text-[#B42323]" aria-hidden="true" />{t("production_lower_legend", "Production Lower")}</li>
+          </ul>
+        </div>
       </div>
     </div>
   );
