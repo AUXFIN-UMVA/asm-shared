@@ -17,7 +17,7 @@ export function MonthPill({ status }: { status: 'submitted' | 'due' | 'upcoming'
     : status === 'due'
       ? t('due', 'Due')
       : t('upcoming', 'Upcoming');
-  return <span className={`inline-flex items-center px-3.5 py-1 rounded-full text-base font-medium ${cls}`}>{label}</span>;
+  return <span className={`inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full text-sm sm:text-base font-medium whitespace-nowrap ${cls}`}>{label}</span>;
 }
 
 export function AnnualStatusBadge({ calculated, className = '' }: { calculated: boolean; className?: string }) {
