@@ -10,7 +10,7 @@ export function MonthPill({ status }: { status: 'submitted' | 'due' | 'upcoming'
   const cls = status === 'submitted'
     ? 'bg-[#E4F6EB] text-[#1B8F45]'
     : status === 'due'
-      ? 'bg-[#FDE7E7] text-[#C62828]'
+      ? 'bg-[#FDE7E7] text-[#B65151]'
       : 'bg-[#EEF2EC] text-asm-muted';
   const label = status === 'submitted'
     ? t('submitted', 'Submitted')

@@ -52,10 +52,7 @@ export function MonthlyProductionSection({ year, view, minerals, monthLines, onV
 
   return (
     <section className="bg-white rounded-2xl border border-asm-line shadow-sm p-5 flex flex-col gap-4">
-      <div className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">{t("monthly_production_year", "Monthly Production ({{year}})", { year })}</h2>
-        {/* <ViewSwitch view={view} onChange={onViewChange} /> */}
-      </div>
+      {/* <ViewSwitch view={view} onChange={onViewChange} /> */}
       {minerals.length ? (
         <>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
