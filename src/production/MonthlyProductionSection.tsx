@@ -68,11 +68,11 @@ export function MonthlyProductionSection({
   };
 
   return (
-    <section className="bg-white rounded-2xl border border-asm-line shadow-sm p-5 flex flex-col gap-4">
+    <section className="bg-white rounded-xl sm:rounded-2xl border border-asm-line shadow-sm p-3 sm:p-4 md:p-5 flex flex-col gap-3 sm:gap-4 min-w-0">
       {/* <ViewSwitch view={view} onChange={onViewChange} /> */}
       {minerals.length ? (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 min-w-0">
             {view === "mineral"
               ? (visibleData as MineralProduction[]).map((m) => (
                   <MineralPanel
@@ -103,12 +103,12 @@ export function MonthlyProductionSection({
 
           {/* Pagination controls */}
           {(canShowMore || canShowLess) && (
-            <div className="flex justify-center gap-3 mt-2">
+            <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mt-1 sm:mt-2">
               {canShowLess && (
                 <button
                   type="button"
                   onClick={handleShowLess}
-                  className="h-9 px-6 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
+                  className="h-8 sm:h-9 px-3 sm:px-6 rounded-md border border-asm-green text-[#018A38] text-xs sm:text-sm font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
                 >
                   {t("show_less", "Show Less")}
                 </button>
@@ -117,7 +117,7 @@ export function MonthlyProductionSection({
                 <button
                   type="button"
                   onClick={handleShowMore}
-                  className="h-9 px-6 rounded-md border border-asm-green text-[#018A38] font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
+                  className="h-8 sm:h-9 px-3 sm:px-6 rounded-md border border-asm-green text-[#018A38] text-xs sm:text-sm font-medium hover:bg-asm-tint focus:outline-none focus:ring-2 focus:ring-asm-green transition-colors"
                 >
                   {t("show_more_production_cards", "Show More")}
                 </button>
