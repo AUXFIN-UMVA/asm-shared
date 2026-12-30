@@ -68,7 +68,7 @@ export function MonthlyProductionSection({
   };
 
   return (
-    <section className="bg-white rounded-xl sm:rounded-2xl border border-asm-line shadow-sm p-3 sm:p-4 md:p-5 flex flex-col gap-3 sm:gap-4 min-w-0">
+    <section className="bg-white sm:p-4 md:p-5 flex flex-col gap-3 sm:gap-4 min-w-0">
       {/* <ViewSwitch view={view} onChange={onViewChange} /> */}
       {minerals.length ? (
         <>
